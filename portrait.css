@@ -1,0 +1,267 @@
+/* MU& 세로형 슬라이드 — 장표 한 장 = 1080×1350 (4:5) */
+
+/* ───────── Fonts (저장소에 포함) ───────── */
+@font-face { font-family: "Pretendard"; font-weight: 300; src: url("assets/fonts/Pretendard-Light.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Pretendard"; font-weight: 400; src: url("assets/fonts/Pretendard-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Pretendard"; font-weight: 500; src: url("assets/fonts/Pretendard-Medium.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Pretendard"; font-weight: 600; src: url("assets/fonts/Pretendard-SemiBold.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 300; src: url("assets/fonts/cormorant-garamond-latin-300-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 400; src: url("assets/fonts/cormorant-garamond-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 500; src: url("assets/fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 600; src: url("assets/fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 300; font-style: italic; src: url("assets/fonts/cormorant-garamond-latin-300-italic.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 400; font-style: italic; src: url("assets/fonts/cormorant-garamond-latin-400-italic.woff2") format("woff2"); font-display: swap; }
+
+/* ───────── 브랜드 컬러 ───────── */
+:root {
+  --mu-page: #0e0e0e;
+  --mu-white: #f5f4f1;
+  --mu-silver: #c7cbd0;
+  --mu-black: #1a1a1a;
+  --mu-rose: #c9a18f;
+  --mu-secondary: #77777a;
+  --mu-hairline: #d9d8d4;
+  --mu-dark-hairline: #444444;
+  --mu-dark-circle: #3a3a3c;
+  --mu-dark-muted: #9a9a9d;
+  --mu-scale: 1;
+  --serif: "Cormorant Garamond", "Times New Roman", serif;
+  --sans: "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: var(--mu-page); overflow: hidden; }
+body { font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+b, strong { font-weight: 600; }
+
+/* ───────── 화면 맞춤 + 세로 스크롤 ───────── */
+.mu-deck { position: relative; width: 100%; height: 100dvh; overflow-x: hidden; overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior-y: contain; scrollbar-width: none; }
+.mu-deck::-webkit-scrollbar { display: none; }
+.mu-slide-shell { position: relative; width: 100%; height: 100dvh; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
+.mu-canvas {
+  position: absolute; left: calc(50% - 540px); top: calc(50% - 675px);
+  width: 1080px; height: 1350px; overflow: hidden;
+  transform: scale(var(--mu-scale)); transform-origin: center center;
+  background: var(--mu-white); color: var(--mu-black);
+  word-break: keep-all;
+}
+.mu-canvas.mu-dark { background: var(--mu-black); color: var(--mu-white); }
+.mu-content { position: absolute; inset: 140px 96px 104px; }
+
+/* 공통 머리/꼬리 (portrait.js가 삽입) */
+.mu-chrome { position: absolute; left: 96px; right: 96px; z-index: 5; display: flex; align-items: center; color: var(--mu-secondary); font-size: 17px; letter-spacing: .16em; line-height: 1; }
+.mu-chrome-top { top: 50px; gap: 28px; }
+.mu-chrome-bottom { bottom: 50px; justify-content: space-between; font-size: 15px; letter-spacing: .2em; }
+.mu-mini-logo { flex: none; color: var(--mu-black); font-family: var(--serif); font-size: 28px; font-weight: 500; letter-spacing: .02em; }
+.mu-dark .mu-mini-logo { color: var(--mu-white); }
+.mu-chrome-rule { height: 1px; flex: 1; background: var(--mu-hairline); }
+.mu-dark .mu-chrome-rule { background: var(--mu-dark-hairline); }
+.mu-part { flex: none; font-size: 14px; letter-spacing: .19em; white-space: nowrap; }
+.mu-page-number { font-family: var(--serif); font-size: 20px; letter-spacing: .12em; }
+
+.mu-eyebrow { display: flex; min-height: 30px; align-items: center; gap: 20px; color: var(--mu-secondary); font-size: 17px; letter-spacing: .22em; line-height: 1.4; }
+.mu-dark .mu-eyebrow { color: var(--mu-dark-muted); }
+.mu-temporary { display: inline-flex; border: 1px solid var(--mu-rose); border-radius: 999px; padding: 5px 13px 4px; color: var(--mu-rose); font-size: 14px; letter-spacing: .08em; line-height: 1; }
+.mu-rose { color: var(--mu-rose); }
+
+/* 이미지 자리 — 사진으로 바꿀 곳 */
+.mu-image-placeholder { display: flex; align-items: center; justify-content: center; border: 1px solid var(--mu-hairline); background-color: #efeeeb; background-image: repeating-linear-gradient(-45deg, transparent 0 13px, rgba(119,119,122,.075) 13px 14px); color: var(--mu-secondary); font-size: 18px; letter-spacing: .08em; overflow: hidden; }
+.mu-image-placeholder img { width: 100%; height: 100%; object-fit: cover; }
+
+/* 진행 표시 */
+.mu-counter { position: fixed; right: 28px; bottom: 25px; z-index: 30; color: var(--mu-silver); font-family: var(--serif); font-size: 16px; letter-spacing: .16em; pointer-events: none; }
+.mu-progress { position: fixed; top: 0; right: 0; bottom: 0; z-index: 30; width: 2px; background: rgba(199,203,208,.13); pointer-events: none; }
+.mu-progress-fill { width: 100%; height: 100%; transform-origin: top; transform: scaleY(0); background: var(--mu-rose); transition: transform 350ms ease; }
+
+/* ───────── 00 표지 ───────── */
+.mu-cover-kicker { position: absolute; top: calc(50% - 142px); left: 0; width: 100%; color: var(--mu-silver); font-size: 20px; letter-spacing: .34em; text-align: center; }
+.mu-cover-logo { position: absolute; top: 50%; left: 50%; width: 820px; transform: translate(-50%, -50%); }
+.mu-cover-circle { position: absolute; top: 50%; left: 50%; border: 1px solid var(--mu-dark-circle); border-radius: 50%; transform: translate(-50%, -50%); }
+.mu-cover-circle-one { width: 920px; height: 920px; }
+.mu-cover-circle-two { width: 690px; height: 690px; }
+.mu-cover-credit { position: absolute; left: 0; right: 0; bottom: 70px; color: var(--mu-secondary); font-size: 16px; letter-spacing: .2em; text-align: center; }
+
+/* ───────── 01 목차 ───────── */
+.mu-contents-title { margin: 42px 0 60px; font-family: var(--serif); font-size: 128px; font-weight: 400; letter-spacing: -.045em; line-height: .95; }
+.mu-contents-list { border-bottom: 1px solid var(--mu-hairline); }
+.mu-contents-row { display: grid; grid-template-columns: 90px 1fr auto; min-height: 142px; align-items: center; border-top: 1px solid var(--mu-hairline); }
+.mu-contents-number { color: var(--mu-rose); font-family: var(--serif); font-size: 28px; }
+.mu-contents-en { font-family: var(--serif); font-size: 52px; letter-spacing: -.02em; line-height: 1; }
+.mu-contents-ko { color: var(--mu-secondary); font-size: 20px; font-weight: 300; }
+
+/* ───────── 02 Background ───────── */
+.mu-background-title { margin: 40px 0 46px; font-size: 64px; font-weight: 300; letter-spacing: -.045em; line-height: 1.28; }
+.mu-moments { border-bottom: 1px solid var(--mu-hairline); }
+.mu-moment { display: grid; grid-template-columns: 270px 1fr auto; min-height: 105px; align-items: center; border-top: 1px solid var(--mu-hairline); }
+.mu-moment-time { font-family: var(--serif); font-size: 34px; font-style: italic; }
+.mu-moment-place { color: var(--mu-secondary); font-size: 21px; }
+.mu-moment-word { font-size: 37px; font-weight: 300; letter-spacing: -.035em; }
+.mu-background-bottom { margin-top: 45px; }
+.mu-background-pivot { color: var(--mu-secondary); font-size: 20px; }
+.mu-choices { margin-top: 18px; font-size: 42px; font-weight: 300; letter-spacing: -.035em; line-height: 1.45; }
+.mu-choices i { font-style: normal; color: var(--mu-rose); margin: 0 6px; }
+.mu-background-result { margin-top: 26px; font-size: 26px; }
+
+/* ───────── 03 Brand Introduction ───────── */
+.mu-or-visual { display: flex; height: 285px; align-items: center; justify-content: center; gap: 70px; margin-top: 12px; font-family: var(--serif); }
+.mu-or { color: #b5b5b7; font-size: 142px; text-decoration: line-through; text-decoration-thickness: 2px; }
+.mu-or-arrow { color: var(--mu-secondary); font-size: 60px; font-weight: 300; }
+.mu-big-ampersand { color: var(--mu-rose); font-size: 260px; line-height: .8; }
+.mu-intro-statement { margin: 2px 0 38px; font-size: 37px; font-weight: 300; letter-spacing: -.03em; text-align: center; }
+.mu-intro-statement em { color: var(--mu-secondary); font-family: var(--serif); font-size: 1.15em; font-style: normal; }
+.mu-intro-statement strong { color: var(--mu-rose); font-family: var(--serif); font-size: 1.2em; font-weight: 400; }
+.mu-intro-paragraph { margin: 0 0 24px; font-size: 25px; letter-spacing: -.02em; line-height: 1.75; }
+.mu-intro-closing { margin-top: 38px; border-top: 1px solid var(--mu-hairline); padding-top: 30px; font-size: 30px; font-weight: 300; text-align: center; }
+
+/* ───────── 04 Naming ───────── */
+.mu-naming-block { display: flex; min-height: 330px; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.mu-naming-equation { display: flex; align-items: baseline; justify-content: center; gap: 45px; font-family: var(--serif); line-height: 1; }
+.mu-naming-mu { color: var(--mu-rose); font-size: 142px; letter-spacing: -.04em; }
+.mu-naming-equals { color: var(--mu-secondary); font-size: 55px; font-weight: 300; }
+.mu-naming-word { font-size: 92px; letter-spacing: -.03em; }
+.mu-naming-symbol { color: var(--mu-rose); font-size: 166px; line-height: .8; }
+.mu-naming-et { font-size: 92px; font-style: italic; }
+.mu-naming-caption { max-width: 700px; margin-top: 32px; color: var(--mu-secondary); font-size: 21px; line-height: 1.6; }
+.mu-naming-plus { height: 85px; color: var(--mu-silver); font-family: var(--serif); font-size: 78px; font-weight: 300; line-height: 1; text-align: center; }
+.mu-naming-origin { display: flex; align-items: center; justify-content: center; gap: 24px; margin-top: 26px; border-top: 1px solid var(--mu-hairline); padding-top: 32px; font-size: 27px; font-weight: 300; }
+.mu-naming-origin-label { color: var(--mu-secondary); font-size: 18px; }
+
+/* ───────── 05 Philosophy ───────── */
+.mu-philosophy-quote { margin: 58px 0 85px; font-size: 67px; font-weight: 300; letter-spacing: -.045em; line-height: 1.38; }
+.mu-timeline { position: relative; margin-left: 16px; padding-left: 64px; }
+.mu-timeline::before { content: ""; position: absolute; top: 20px; bottom: 40px; left: 9px; width: 1px; background: var(--mu-black); }
+.mu-timeline-stop { position: relative; min-height: 190px; }
+.mu-timeline-dot { position: absolute; top: 10px; left: -64px; width: 19px; height: 19px; border: 1px solid var(--mu-black); border-radius: 50%; background: var(--mu-white); }
+.mu-timeline-dot.black { background: var(--mu-black); }
+.mu-timeline-dot.rose { border-color: var(--mu-rose); background: var(--mu-rose); }
+.mu-timeline-en { font-family: var(--serif); font-size: 32px; letter-spacing: .08em; }
+.mu-timeline-ko { margin-top: 16px; font-size: 35px; font-weight: 300; }
+
+/* ───────── 06 Slogan ───────── */
+.mu-slogan-title { margin-top: 110px; font-size: 112px; font-weight: 300; letter-spacing: -.055em; line-height: 1.22; }
+.mu-slogan-rows { position: absolute; left: 0; right: 0; bottom: 48px; border-bottom: 1px solid var(--mu-dark-hairline); }
+.mu-slogan-row { display: grid; grid-template-columns: 340px 1fr; min-height: 122px; align-items: center; border-top: 1px solid var(--mu-dark-hairline); }
+.mu-slogan-lead { font-size: 32px; font-weight: 600; }
+.mu-slogan-text { color: var(--mu-dark-muted); font-size: 26px; font-weight: 300; }
+
+/* ───────── 07 Essence · Mission · Vision ───────── */
+.mu-essence-diagram { display: block; width: 430px; height: 430px; margin: 12px auto 20px; }
+.mu-essence-diagram text { font-family: var(--serif); font-size: 25px; font-style: italic; }
+.mu-essence-rows { border-bottom: 1px solid var(--mu-hairline); }
+.mu-essence-row { display: grid; grid-template-columns: 180px 1fr; min-height: 132px; align-items: center; border-top: 1px solid var(--mu-hairline); }
+.mu-essence-label { color: var(--mu-rose); font-family: var(--serif); font-size: 31px; font-style: italic; }
+.mu-essence-title { margin-bottom: 8px; font-family: var(--serif); font-size: 32px; font-weight: 600; }
+.mu-essence-text { font-size: 24px; font-weight: 300; line-height: 1.5; }
+.mu-essence-note { margin-top: 22px; color: var(--mu-secondary); font-size: 18px; text-align: center; }
+
+/* ───────── 08 Core Value ───────── */
+.mu-core-values { margin-top: 66px; border-bottom: 1px solid var(--mu-hairline); }
+.mu-core-band { display: grid; grid-template-columns: 90px 340px 1fr; min-height: 285px; align-items: center; border-top: 1px solid var(--mu-hairline); }
+.mu-core-number { align-self: start; padding-top: 55px; color: var(--mu-rose); font-family: var(--serif); font-size: 25px; }
+.mu-core-en { font-family: var(--serif); font-size: 55px; font-style: italic; letter-spacing: -.025em; }
+.mu-core-ko { font-size: 34px; font-weight: 300; }
+.mu-core-text { margin-top: 18px; color: var(--mu-secondary); font-size: 23px; line-height: 1.6; }
+
+/* ───────── 09 Persona ───────── */
+.mu-persona-image { height: 520px; margin-top: 32px; }
+.mu-persona-label { margin-top: 32px; color: var(--mu-secondary); font-size: 16px; letter-spacing: .22em; }
+.mu-persona-title { margin-top: 12px; font-size: 43px; font-weight: 300; letter-spacing: -.035em; line-height: 1.38; }
+.mu-target-label { margin-top: 28px; font-size: 17px; letter-spacing: .18em; }
+.mu-target-list { margin-top: 15px; border-bottom: 1px solid var(--mu-hairline); }
+.mu-target-item { display: flex; min-height: 61px; align-items: center; border-top: 1px solid var(--mu-hairline); font-size: 21px; font-weight: 300; }
+.mu-target-item::before { content: ""; width: 5px; height: 5px; margin-right: 18px; border-radius: 50%; background: var(--mu-rose); }
+
+/* ───────── 10 Product ───────── */
+.mu-product-title { margin: 40px 0; font-size: 61px; font-weight: 300; letter-spacing: -.045em; line-height: 1.3; }
+.mu-product-systems { border-bottom: 1px solid var(--mu-hairline); }
+.mu-product-row { display: grid; grid-template-columns: 240px 1fr; min-height: 225px; align-items: center; border-top: 1px solid var(--mu-hairline); }
+.mu-product-icon { width: 190px; height: 190px; }
+.mu-product-action { color: var(--mu-secondary); font-size: 20px; }
+.mu-product-name { margin: 5px 0 8px; font-family: var(--serif); font-size: 56px; font-weight: 400; letter-spacing: .15em; line-height: 1; }
+.mu-product-text { color: var(--mu-secondary); font-size: 23px; }
+.mu-product-closing { margin-top: 35px; font-size: 30px; font-weight: 300; text-align: center; }
+
+/* ───────── 11 Logo ───────── */
+.mu-logo-main-tile { display: flex; height: 320px; flex-direction: column; align-items: center; justify-content: center; margin-top: 40px; border: 1px solid var(--mu-hairline); background: #fff; }
+.mu-logo-main-image { width: 700px; }
+.mu-logo-caption { margin-top: 30px; color: var(--mu-secondary); font-size: 14px; letter-spacing: .24em; }
+.mu-logo-small-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 22px; }
+.mu-logo-small-tile { display: flex; height: 235px; flex-direction: column; align-items: center; justify-content: center; border: 1px solid var(--mu-hairline); background: #fff; }
+.mu-logo-small-tile.mu-reverse { border-color: var(--mu-black); background: var(--mu-black); }
+.mu-logo-reverse-image { width: 320px; }
+.mu-logo-symbol-image { width: 120px; height: 120px; object-fit: contain; }
+.mu-logo-small-tile .mu-logo-caption { margin-top: 20px; }
+.mu-logo-notes { margin-top: 35px; }
+.mu-logo-note { display: grid; grid-template-columns: 130px 1fr; min-height: 75px; align-items: start; border-top: 1px solid var(--mu-hairline); padding-top: 20px; }
+.mu-logo-note-label { color: var(--mu-rose); font-size: 18px; }
+.mu-logo-note-text { font-size: 21px; font-weight: 300; line-height: 1.55; }
+
+/* ───────── 12 Typography ───────── */
+.mu-type-specimen { display: grid; grid-template-columns: 390px 1fr; min-height: 340px; align-items: center; margin-top: 25px; border-top: 1px solid var(--mu-hairline); }
+.mu-type-specimen + .mu-type-specimen { margin-top: 0; }
+.mu-type-label { grid-column: 1 / -1; align-self: end; margin-bottom: -25px; color: var(--mu-secondary); font-size: 15px; letter-spacing: .2em; }
+.mu-type-sample { font-family: var(--serif); font-size: 128px; font-weight: 300; letter-spacing: -.04em; line-height: 1; white-space: nowrap; }
+.mu-type-sample.sans { font-family: var(--sans); font-size: 112px; }
+.mu-type-name { font-family: var(--serif); font-size: 29px; line-height: 1.2; }
+.mu-type-text { margin-top: 18px; color: var(--mu-secondary); font-size: 20px; line-height: 1.65; }
+.mu-type-strip { margin-top: 20px; border-top: 1px solid var(--mu-black); border-bottom: 1px solid var(--mu-hairline); padding: 30px 0; text-align: center; }
+.mu-type-strip-en { font-family: var(--serif); font-size: 42px; font-style: italic; }
+.mu-type-strip-ko { margin-top: 12px; font-size: 31px; font-weight: 300; }
+.mu-type-strip-body { max-width: 750px; margin: 22px auto 0; color: var(--mu-secondary); font-size: 18px; line-height: 1.65; }
+
+/* ───────── 13 Color ───────── */
+.mu-color-grid { display: grid; height: 970px; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 32px 26px; margin-top: 45px; }
+.mu-color-card { display: flex; min-height: 0; flex-direction: column; }
+.mu-color-chip { min-height: 0; flex: 1; border: 1px solid transparent; }
+.mu-color-info { display: grid; grid-template-columns: 1fr auto; padding-top: 20px; }
+.mu-color-name { font-family: var(--serif); font-size: 34px; line-height: 1; }
+.mu-color-hex { color: var(--mu-secondary); font-family: var(--serif); font-size: 21px; }
+.mu-color-meaning { grid-column: 1 / -1; margin-top: 12px; color: var(--mu-secondary); font-size: 18px; }
+
+/* ───────── 14 Design Concept ───────── */
+.mu-design-title { margin-top: 45px; font-size: 72px; font-weight: 300; letter-spacing: -.045em; }
+.mu-design-title i { font-style: normal; color: var(--mu-rose); margin: 0 8px; }
+.mu-motif { display: block; width: 100%; height: 270px; margin-top: 20px; }
+.mu-design-description { margin: 5px 0 32px; font-size: 25px; font-weight: 300; line-height: 1.7; }
+.mu-moodboard { display: grid; height: 330px; grid-template-columns: 1.1fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 16px; }
+.mu-mood-wear { grid-row: 1 / 3; }
+.mu-mood-material { grid-column: 2 / 4; }
+
+/* ───────── 15 Tone & Manner ───────── */
+.mu-tone-rules { margin-top: 42px; border-bottom: 1px solid var(--mu-hairline); }
+.mu-tone-rule { display: grid; grid-template-columns: 80px 1fr; min-height: 180px; align-content: center; border-top: 1px solid var(--mu-hairline); }
+.mu-tone-number { grid-row: 1 / 3; padding-top: 8px; color: var(--mu-rose); font-family: var(--serif); font-size: 25px; }
+.mu-tone-title { font-size: 36px; font-weight: 300; }
+.mu-tone-text { margin-top: 16px; color: var(--mu-secondary); font-size: 22px; }
+.mu-tone-box { position: relative; padding: 44px 48px; font-size: 31px; font-weight: 300; line-height: 1.6; }
+.mu-tone-box-label { position: absolute; top: 25px; right: 30px; font-family: var(--serif); font-size: 16px; letter-spacing: .18em; }
+.mu-tone-dont { margin-top: 42px; border: 1px solid var(--mu-hairline); color: #a2a2a5; }
+.mu-tone-dont p { text-decoration: line-through; text-decoration-thickness: 1px; }
+.mu-tone-dont .mu-tone-box-label { color: var(--mu-secondary); }
+.mu-tone-do { margin-top: 24px; background: var(--mu-black); color: var(--mu-white); }
+.mu-tone-do .mu-tone-box-label { color: var(--mu-rose); }
+
+/* ───────── 16 Closing ───────── */
+.mu-closing-statements { margin-top: 60px; }
+.mu-closing-statement { color: var(--mu-dark-muted); font-size: 61px; font-weight: 300; letter-spacing: -.045em; line-height: 1.35; }
+.mu-closing-statement + .mu-closing-statement { margin-top: 55px; }
+.mu-closing-final { margin-top: 105px; color: var(--mu-white); font-size: 45px; font-weight: 300; letter-spacing: -.035em; }
+.mu-closing-logo { display: block; width: 460px; margin-top: 45px; }
+
+/* ───────── 17 Thank you ───────── */
+.mu-thank-center { position: absolute; top: 50%; left: 50%; display: flex; width: 100%; flex-direction: column; align-items: center; transform: translate(-50%, -50%); text-align: center; }
+.mu-thank-logo { width: 520px; }
+.mu-thank-title { margin-top: 55px; font-family: var(--serif); font-size: 88px; font-style: italic; font-weight: 400; letter-spacing: -.035em; line-height: 1; }
+.mu-thank-credit { margin-top: 38px; color: var(--mu-secondary); font-size: 17px; letter-spacing: .2em; }
+
+/* ───────── PDF 저장 (크롬 인쇄 → PDF로 저장) ───────── */
+@page { size: 1080px 1350px; margin: 0; }
+@media print {
+  html, body { height: auto; overflow: visible; }
+  .mu-deck { width: 1080px; height: auto; overflow: visible; scroll-snap-type: none; }
+  .mu-slide-shell { width: 1080px; height: 1350px; break-after: page; page-break-after: always; }
+  .mu-slide-shell:last-of-type { break-after: auto; page-break-after: auto; }
+  .mu-canvas { position: relative; top: 0; left: 0; transform: none; }
+  .mu-counter, .mu-progress { display: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
